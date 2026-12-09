@@ -16,10 +16,10 @@
 # zephyr is pinned by commit SHA rather than branch name, so a given commit
 # of this manifest always resolves to one exact Zephyr tree.
 #
-# Every project sets clone-depth: 1. Combined with `west update --narrow`,
-# each repository is fetched at the single pinned commit with no history,
-# which is what the labs build against. Full history for any project can be
-# recovered later with `git fetch --unshallow` inside that project.
+# Ac6 import trial: Ac6 runs west update without --narrow. A depth-1 fetch
+# of branch tips missed the pinned HAL, LVGL, MCUboot and TF-M commits, so
+# those four projects fetch full history here. All project pins and paths
+# are unchanged; the other projects retain clone-depth: 1.
 
 manifest:
   remotes:
@@ -40,7 +40,6 @@ manifest:
       remote: upstream
       revision: 2191db4d7723737ffd3d59d01b50f7595dac2944
       path: modules/hal/infineon
-      clone-depth: 1
       groups:
         - hal
 
@@ -65,21 +64,18 @@ manifest:
       remote: upstream
       revision: d1fe35d350a1503db2ec7fd4dfff8e0cc26eea7e
       path: modules/lib/gui/lvgl
-      clone-depth: 1
 
     - name: mcuboot
       remote: upstream
       repo-path: mcuboot
       revision: c85af35b875d244cf91f8ec3caa04168fc7f1ec1
       path: bootloader/mcuboot
-      clone-depth: 1
 
     - name: trusted-firmware-m
       remote: upstream
       repo-path: trusted-firmware-m
       revision: b01f190e46afcb02b7f240d2b3ab961d6bca6c24
       path: modules/tee/tf-m/trusted-firmware-m
-      clone-depth: 1
 
     - name: mbedtls
       remote: upstream
