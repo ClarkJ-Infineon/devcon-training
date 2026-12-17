@@ -144,7 +144,7 @@ One call to `pwm_set_pulse_dt()`. The period already came from devicetree — `P
 This is the one build where you type the full command. Substitute your tier — `advanced`, `beginner` or `cheat`:
 
 ```
-west build --sysbuild -b kit_pse84_eval/pse846gps2dbzc4a/m55 -d build/lab -s devcon-training-2026/labs/e84-dashboard-<tier>
+west build --sysbuild -b kit_pse84_eval/pse846gps2dbzc4a/m55 -d build/lab -s devcon-training/labs/e84-dashboard-<tier>
 ```
 
 Then flash:

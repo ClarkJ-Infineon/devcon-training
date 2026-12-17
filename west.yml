@@ -91,4 +91,4 @@ manifest:
       path: modules/crypto/tf-psa-crypto
       clone-depth: 1
   self:
-    path: devcon-training-2026
+    path: devcon-training

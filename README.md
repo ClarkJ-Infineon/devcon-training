@@ -12,11 +12,11 @@ that do not exist on disk until `west update` has finished.
 
 ```
 pip install west
-west init -m https://github.com/ClarkJ-Infineon/devcon-training-2026 devcon-ws
+west init -m https://github.com/ClarkJ-Infineon/devcon-training devcon-ws
 cd devcon-ws
 west update --narrow
 west sdk install -t arm-zephyr-eabi
-pip install -r devcon-training-2026/requirements-devcon.txt
+pip install -r devcon-training/requirements-devcon.txt
 ```
 
 | Step | What it does |
@@ -25,7 +25,7 @@ pip install -r devcon-training-2026/requirements-devcon.txt
 | `west init -m <url> devcon-ws` | Fetches only the manifest — a small file naming which repositories are needed and which commit of each. Seconds. |
 | `west update --narrow` | Fetches those repositories. **This is the bulk of the download** — about 282 MB over the network, landing as 1.24 GB on disk. Roughly six minutes on a good connection. If it drops, run it again; it resumes. |
 | `west sdk install -t arm-zephyr-eabi` | Installs the Arm toolchain. `west sdk` is provided by the Zephyr repository, so the command does not exist until the step above completes. |
-| `pip install -r devcon-training-2026/requirements-devcon.txt` | Installs the Python packages the build uses to generate devicetree and Kconfig output and to sign images. It chains Zephyr's own `requirements-base.txt`, which lives inside the Zephyr repository, so this is likewise only possible afterwards. |
+| `pip install -r devcon-training/requirements-devcon.txt` | Installs the Python packages the build uses to generate devicetree and Kconfig output and to sign images. It chains Zephyr's own `requirements-base.txt`, which lives inside the Zephyr repository, so this is likewise only possible afterwards. |
 
 > Do not substitute `pip install -r zephyr/scripts/requirements.txt`. That file
 > is the umbrella for Zephyr's CI tiers and pulls roughly 184 MB of packages —

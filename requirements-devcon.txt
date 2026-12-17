@@ -2,7 +2,7 @@
 #
 # Run once from the workspace root (devcon-ws), after `west update`:
 #
-#     pip install -r devcon-training-2026/requirements-devcon.txt
+#     pip install -r devcon-training/requirements-devcon.txt
 #
 # Deliberately NOT `pip install -r zephyr/scripts/requirements.txt`. That
 # umbrella file pulls Zephyr's CI tiers (build-test, run-test, extras,
@@ -10,7 +10,7 @@
 # mypy, pylint, clang-format - about 184 MB of wheels the labs never use.
 #
 # Nested paths below are resolved by pip relative to THIS file, so the
-# layout devcon-ws/{zephyr, devcon-training-2026} is what makes them work.
+# layout devcon-ws/{zephyr, devcon-training} is what makes them work.
 
 # Zephyr's build-time dependencies: devicetree, Kconfig, west, pyelftools,
 # PyYAML, jsonschema, intelhex.

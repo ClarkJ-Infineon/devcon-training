@@ -100,7 +100,7 @@ The rest of this guide writes the folder as `<tier>`.
 Your first build names everything; every build after it is a short form, because `-d build/lab` means west reuses the same build directory and already remembers your board and source tree. From inside `devcon-ws`:
 
 ```
-west build -b kit_psc3m6_evk -d build/lab -s devcon-training-2026/labs/can-lab-<tier> -- '-DEXTRA_CONF_FILE=conf/role_command.conf'
+west build -b kit_psc3m6_evk -d build/lab -s devcon-training/labs/can-lab-<tier> -- '-DEXTRA_CONF_FILE=conf/role_command.conf'
 west flash -d build/lab
 ```
 
@@ -223,7 +223,7 @@ CONFIG_PWM=y
 Build and flash now, before writing any code. It takes about two minutes and proves your devicetree and Kconfig edits are correct **in isolation** — which is far easier than debugging them later with half-finished application code in the way.
 
 ```
-west build -b kit_psc3m6_evk -d build/lab -s devcon-training-2026/labs/can-lab-<tier> -- '-DEXTRA_CONF_FILE=conf/role_command.conf'
+west build -b kit_psc3m6_evk -d build/lab -s devcon-training/labs/can-lab-<tier> -- '-DEXTRA_CONF_FILE=conf/role_command.conf'
 west flash -d build/lab
 ```
 
@@ -426,11 +426,11 @@ Two boards, one per role, wired exactly as in §9. Use a **separate build direct
 
 ```
 # Board A - command node
-west build -b kit_psc3m6_evk -d build/prod-cmd -s devcon-training-2026/labs/can-lab-production -- '-DEXTRA_CONF_FILE=conf/role_command.conf'
+west build -b kit_psc3m6_evk -d build/prod-cmd -s devcon-training/labs/can-lab-production -- '-DEXTRA_CONF_FILE=conf/role_command.conf'
 west flash -d build/prod-cmd
 
 # Board B - telemetry node
-west build -b kit_psc3m6_evk -d build/prod-tlm -s devcon-training-2026/labs/can-lab-production -- '-DEXTRA_CONF_FILE=conf/role_telemetry.conf'
+west build -b kit_psc3m6_evk -d build/prod-tlm -s devcon-training/labs/can-lab-production -- '-DEXTRA_CONF_FILE=conf/role_telemetry.conf'
 west flash -d build/prod-tlm
 ```
 
@@ -447,7 +447,7 @@ If `Cy_TrigMux_Connect()` ever fails, that line is replaced by an error naming t
 Add `-DLED_SOFTPWM=y` to build the same application with the bit-banged LED path instead:
 
 ```
-west build -b kit_psc3m6_evk -d build/prod-soft -s devcon-training-2026/labs/can-lab-production -- '-DEXTRA_CONF_FILE=conf/role_command.conf' '-DLED_SOFTPWM=y'
+west build -b kit_psc3m6_evk -d build/prod-soft -s devcon-training/labs/can-lab-production -- '-DEXTRA_CONF_FILE=conf/role_command.conf' '-DLED_SOFTPWM=y'
 west flash -d build/prod-soft
 ```
 

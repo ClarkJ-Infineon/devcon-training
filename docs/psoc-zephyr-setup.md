@@ -113,7 +113,7 @@ pip install west
 Then, from wherever you keep your projects:
 
 ```
-west init -m https://github.com/ClarkJ-Infineon/devcon-training-2026 devcon-ws
+west init -m https://github.com/ClarkJ-Infineon/devcon-training devcon-ws
 cd devcon-ws
 west update --narrow
 ```
@@ -185,7 +185,7 @@ Three short commands, all still from inside `devcon-ws`.
 **First, install Zephyr's Python dependencies:**
 
 ```
-pip install -r devcon-training-2026/requirements-devcon.txt
+pip install -r devcon-training/requirements-devcon.txt
 ```
 
 Zephyr's build is driven by Python, and these are the packages it needs to generate devicetree and Kconfig output, build, and sign images. They could not be installed earlier — the list chains Zephyr's own `requirements-base.txt`, which is inside the Zephyr repository and does not exist on disk until `west update` finishes.
@@ -220,7 +220,7 @@ It is a workspace setting, so you type it once and it applies to every build in 
 devcon-ws/
 ├── zephyr/                     the training fork of Zephyr itself
 ├── modules/                    hal_infineon, cmsis, lvgl
-└── devcon-training-2026/
+└── devcon-training/
     ├── labs/                   every lab application, all boards
     ├── docs/                   the guides, including this one
     └── west.yml                the manifest
