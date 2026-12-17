@@ -16,7 +16,7 @@ west init -m https://github.com/ClarkJ-Infineon/devcon-training devcon-ws
 cd devcon-ws
 west update --narrow
 west sdk install -t arm-zephyr-eabi
-pip install -r devcon-training/requirements-devcon.txt
+west devcon-setup
 ```
 
 | Step | What it does |
@@ -25,7 +25,7 @@ pip install -r devcon-training/requirements-devcon.txt
 | `west init -m <url> devcon-ws` | Fetches only the manifest — a small file naming which repositories are needed and which commit of each. Seconds. |
 | `west update --narrow` | Fetches those repositories. **This is the bulk of the download** — about 282 MB over the network, landing as 1.24 GB on disk. Roughly six minutes on a good connection. If it drops, run it again; it resumes. |
 | `west sdk install -t arm-zephyr-eabi` | Installs the Arm toolchain. `west sdk` is provided by the Zephyr repository, so the command does not exist until the step above completes. |
-| `pip install -r devcon-training/requirements-devcon.txt` | Installs the Python packages the build uses to generate devicetree and Kconfig output and to sign images. It chains Zephyr's own `requirements-base.txt`, which lives inside the Zephyr repository, so this is likewise only possible afterwards. |
+| `west devcon-setup` | Provided by this repository. Installs `requirements-devcon.txt` (the Python packages the build uses to generate devicetree and Kconfig output and to sign images), applies the [LVGL patches](#patches), and fetches the PSOC™ Edge E84 flashloader. The requirements chain Zephyr's own `requirements-base.txt`, so this is likewise only possible afterwards. Safe to re-run. |
 
 > Do not substitute `pip install -r zephyr/scripts/requirements.txt`. That file
 > is the umbrella for Zephyr's CI tiers and pulls roughly 184 MB of packages —
@@ -140,7 +140,8 @@ See each E84 lab's own README for the full build and flash commands.
 ## Patches
 
 Three LVGL fixes required by the E84 display lab are applied with
-`west patch` rather than carried in a fork of LVGL. After `west update`:
+`west patch` rather than carried in a fork of LVGL. `west devcon-setup`
+applies them; to apply them on their own after `west update`:
 
 ```
 west patch apply

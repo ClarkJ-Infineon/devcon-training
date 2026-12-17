@@ -180,27 +180,25 @@ You want to see version `1.0.1`, a path, `hosttools: installed`, and `arm-zephyr
 
 ## 5. Finish the workspace
 
-Three short commands, all still from inside `devcon-ws`.
+Two short commands, both still from inside `devcon-ws`.
 
-**First, install Zephyr's Python dependencies:**
+**First, run the training setup command:**
 
 ```
-pip install -r devcon-training/requirements-devcon.txt
+west devcon-setup
 ```
 
-Zephyr's build is driven by Python, and these are the packages it needs to generate devicetree and Kconfig output, build, and sign images. They could not be installed earlier — the list chains Zephyr's own `requirements-base.txt`, which is inside the Zephyr repository and does not exist on disk until `west update` finishes.
+This command comes with the training repository. It does three things, and ends with `Setup complete`:
+
+- Installs Zephyr's Python dependencies from `devcon-training/requirements-devcon.txt`: the packages the build needs to generate devicetree and Kconfig output, build, and sign images. They could not be installed earlier — the list chains Zephyr's own `requirements-base.txt`, which does not exist on disk until `west update` finishes.
+- Applies three small fixes to LVGL that the graphics lab depends on.
+- Downloads the PSOC™ Edge E84 flash-programming file and checks it.
+
+If it stops with an error, flag it now — otherwise the first person to find out will be an Edge attendee on the day of their lab. It is safe to run again.
 
 > Do not substitute `pip install -r zephyr/scripts/requirements.txt`. That file is the umbrella for Zephyr's CI tiers and pulls roughly 184 MB of packages — OpenCV, SciPy, NumPy, pyOCD — that nothing this week uses.
 
-**Second, apply the graphics patches:**
-
-```
-west patch apply
-```
-
-This applies three small fixes to LVGL that the graphics lab depends on. It prints very little, and a quiet run means they applied cleanly. If it reports a failure, flag it now — otherwise the first person to find out will be an Edge attendee on the day of their lab.
-
-**Third, point Zephyr at Infineon's OpenOCD:**
+**Second, point Zephyr at Infineon's OpenOCD:**
 
 ```
 west config build.cmake-args -- "-DOPENOCD=C:/Infineon/Tools/ModusToolboxProgtools-1.9/openocd/bin/openocd.exe -DOPENOCD_DEFAULT_PATH=C:/Infineon/Tools/ModusToolboxProgtools-1.9/openocd/scripts"
