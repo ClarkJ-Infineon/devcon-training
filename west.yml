@@ -92,3 +92,4 @@ manifest:
       clone-depth: 1
   self:
     path: devcon-training
+    west-commands: scripts/west-commands.yml

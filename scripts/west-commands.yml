@@ -1,0 +1,6 @@
+west-commands:
+  - file: scripts/devcon_setup.py
+    commands:
+      - name: devcon-setup
+        class: DevconSetup
+        help: install the training's Python packages, LVGL fixes and flash file
