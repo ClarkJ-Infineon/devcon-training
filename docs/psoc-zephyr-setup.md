@@ -76,13 +76,13 @@ Two different probes are used across this week's kits, and between them the prer
 | **KIT_PSE84_EVAL** | KitProg3 | Infineon's OpenOCD |
 | **KIT_PSC3M6_EVAL** | Onboard SEGGER J-Link | SEGGER J-Link |
 
-Confirm whichever applies to you, if you like:
+Infineon's OpenOCD comes with **ModusToolbox™ Programming Tools 1.9 or newer**. Confirm it is installed, if you like — this lists the versions present:
 
 ```
-dir C:\Infineon\Tools\ModusToolboxProgtools-1.9\openocd\bin\openocd.exe
+dir C:\Infineon\Tools\ModusToolboxProgtools-*
 ```
 
-It is worth knowing *why* the OpenOCD one matters, because this catches people. The copy of OpenOCD that comes with the Zephyr toolchain is the generic upstream build — it knows about PSOC™ 4 and PSOC™ 6, but it has no target support for PSOC™ Edge and no KitProg3 support either. Infineon's build has all of it, and you point Zephyr at it with one command in §5.
+It is worth knowing *why* the OpenOCD one matters, because this catches people. The copy of OpenOCD that comes with the Zephyr toolchain is the generic upstream build — it knows about PSOC™ 4 and PSOC™ 6, but it has no target support for PSOC™ Edge and no KitProg3 support either. Infineon's build has all of it, and the setup command in §5 points Zephyr at it for you.
 
 The J-Link path needs no such pointing. Zephyr finds J-Link on its own, so PSOC™ Control attendees have nothing to configure — but the **version** does matter. KIT_PSC3M6_EVAL needs **J-Link V9.78 or later**, which is the first release carrying the `PSC3M6GES3AH` device entry this board flashes through. Older installations cannot describe this device's debug architecture and fail at flash time with:
 
@@ -180,37 +180,26 @@ You want to see version `1.0.1`, a path, `hosttools: installed`, and `arm-zephyr
 
 ## 5. Finish the workspace
 
-Two short commands, both still from inside `devcon-ws`.
-
-**First, run the training setup command:**
+One command, still from inside `devcon-ws`:
 
 ```
 west devcon-setup
 ```
 
-This command comes with the training repository. It does three things, and ends with `Setup complete`:
+This command comes with the training repository. It does four things, and ends with `Setup complete`:
 
 - Installs Zephyr's Python dependencies from `devcon-training/requirements-devcon.txt`: the packages the build needs to generate devicetree and Kconfig output, build, and sign images. They could not be installed earlier — the list chains Zephyr's own `requirements-base.txt`, which does not exist on disk until `west update` finishes.
 - Applies three small fixes to LVGL that the graphics lab depends on.
 - Downloads the PSOC™ Edge E84 flash-programming file and checks it.
+- Points your builds at Infineon's OpenOCD. This is the §2 point made concrete: it finds the newest ModusToolbox™ Programming Tools at 1.9 or newer that supports PSOC™ Edge, prints the version it chose, and saves it as a workspace setting that applies to every build in `devcon-ws` for the rest of the week.
 
 If it stops with an error, flag it now — otherwise the first person to find out will be an Edge attendee on the day of their lab. It is safe to run again.
 
+> **Everyone runs the full command, including KIT_PSC3M6_EVAL owners.** That board flashes through J-Link and ignores the OpenOCD setting, so it costs you nothing — and it means everyone in the room ends the session in the same state.
+
+> **Installed or updated Programming Tools after building?** Run `west devcon-setup` again, then rebuild pristine. A build folder keeps the OpenOCD it was first configured with; the command lists any such folders for you.
+
 > Do not substitute `pip install -r zephyr/scripts/requirements.txt`. That file is the umbrella for Zephyr's CI tiers and pulls roughly 184 MB of packages — OpenCV, SciPy, NumPy, pyOCD — that nothing this week uses.
-
-**Second, point Zephyr at Infineon's OpenOCD:**
-
-```
-west config build.cmake-args -- "-DOPENOCD=C:/Infineon/Tools/ModusToolboxProgtools-1.9/openocd/bin/openocd.exe -DOPENOCD_DEFAULT_PATH=C:/Infineon/Tools/ModusToolboxProgtools-1.9/openocd/scripts"
-```
-
-This is the §2 point made concrete: it tells your builds to flash with Infineon's OpenOCD rather than the generic one the SDK installed. The path is where the Programming Tools install by default, so it should be right as typed — note the **forward slashes**, which CMake wants even on Windows.
-
-It is a workspace setting, so you type it once and it applies to every build in `devcon-ws` for the rest of the week.
-
-> **Run it even if your kit is KIT_PSC3M6_EVAL.** That board flashes through J-Link and ignores this setting, so it costs you nothing — and it means everyone in the room runs the same command and ends the session in the same state.
-
-> **If you skip this** and your kit flashes through OpenOCD, builds still succeed and `west flash` fails before it touches the board. That is the good outcome: it fails safely rather than leaving you with a half-programmed device.
 
 ### What you now have
 
@@ -295,7 +284,8 @@ west flash -d build/blinky
 | `Unable to find a Zephyr SDK` | `west sdk install` did not complete. Re-run it — it skips what is already downloaded. |
 | `ERROR: board <name> not found` | Usually a typo in the board target. They are long, and the E84 one especially so — copy it from the table rather than typing it. Otherwise you are running from outside `devcon-ws`. |
 | `CMake Error ... does not contain a CMakeLists.txt` | The `-s` path is wrong, almost always because you are not in `devcon-ws`. |
-| Build succeeds, `west flash` cannot find OpenOCD | The §5 `west config` line is missing or its path is wrong. Check the path exists, and that you used forward slashes. |
+| `west devcon-setup` says Programming Tools 1.9 or newer was not found | Install ModusToolbox™ Programming Tools (1.9 or newer), then run `west devcon-setup` again. |
+| Build succeeds, `west flash` cannot find OpenOCD | The build folder was configured before `west devcon-setup` finished. Run `west devcon-setup` again, then rebuild pristine. |
 | Build succeeds, flash succeeds, no LED | On E84, you almost certainly left out `--sysbuild`. Rebuild with it. On any other board, flag it. |
 | `west update` stops partway | Network. Run `west update --narrow` again; it resumes. |
 

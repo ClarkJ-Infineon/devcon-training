@@ -25,7 +25,7 @@ west devcon-setup
 | `west init -m <url> devcon-ws` | Fetches only the manifest — a small file naming which repositories are needed and which commit of each. Seconds. |
 | `west update --narrow` | Fetches those repositories. **This is the bulk of the download** — about 282 MB over the network, landing as 1.24 GB on disk. Roughly six minutes on a good connection. If it drops, run it again; it resumes. |
 | `west sdk install -t arm-zephyr-eabi` | Installs the Arm toolchain. `west sdk` is provided by the Zephyr repository, so the command does not exist until the step above completes. |
-| `west devcon-setup` | Provided by this repository. Installs `requirements-devcon.txt` (the Python packages the build uses to generate devicetree and Kconfig output and to sign images), applies the [LVGL patches](#patches), and fetches the PSOC™ Edge E84 flashloader. The requirements chain Zephyr's own `requirements-base.txt`, so this is likewise only possible afterwards. Safe to re-run. |
+| `west devcon-setup` | Provided by this repository. Installs `requirements-devcon.txt` (the Python packages the build uses to generate devicetree and Kconfig output and to sign images), applies the [LVGL patches](#patches), fetches the PSOC™ Edge E84 flashloader, and points builds at the newest installed ModusToolbox™ Programming Tools OpenOCD (see [below](#psoc-edge-modustoolbox-openocd)). The requirements chain Zephyr's own `requirements-base.txt`, so this is likewise only possible afterwards. Safe to re-run. |
 
 > Do not substitute `pip install -r zephyr/scripts/requirements.txt`. That file
 > is the umbrella for Zephyr's CI tiers and pulls roughly 184 MB of packages —
@@ -37,19 +37,28 @@ project, so each repository arrives at its single pinned commit with no
 history. Full history for any project can be recovered later with
 `git fetch --unshallow` inside it.
 
-## PSOC™ Edge: point west at ModusToolbox™ OpenOCD
+## PSOC™ Edge: ModusToolbox™ OpenOCD
 
 `kit_pse84_eval` flashes through the `openocd` runner, and the Zephyr SDK's
-bundled OpenOCD does not ship a PSE84 target. Set this once per workspace,
-substituting your ModusToolbox™ Programming Tools path:
+bundled OpenOCD does not ship a PSE84 target. Install ModusToolbox™
+Programming Tools **1.9 or newer** before running `west devcon-setup`.
+
+The setup command finds every installed Programming Tools release (from the
+Windows uninstall registry and `C:\Infineon\Tools`), keeps those at 1.9 or
+newer whose OpenOCD has `target/infineon/pse84.cfg`, and picks the newest. It
+writes the result to this workspace's local `build.cmake-args` as
+`-DOPENOCD=…/openocd/bin/openocd.exe -DOPENOCD_DEFAULT_PATH=…/openocd/scripts`,
+preserving any other arguments already there. If none qualifies, it stops
+with an install message. To force a specific install:
 
 ```
-west config build.cmake-args -- "-DOPENOCD=C:/Infineon/Tools/ModusToolboxProgtools-1.9/openocd/bin/openocd.exe -DOPENOCD_DEFAULT_PATH=C:/Infineon/Tools/ModusToolboxProgtools-1.9/openocd/scripts"
+west devcon-setup --skip-python --progtools C:\Infineon\Tools\ModusToolboxProgtools-1.9
 ```
 
-Note the forward slashes, which CMake expects even on Windows. If this is
-missing, `west flash` stops before touching the board, so nothing is left in a
-half-programmed state.
+CMake reads `build.cmake-args` only when a build directory is first
+configured, so the command lists any existing build folders; rebuild those
+pristine before flashing. If the setting is missing, `west flash` stops before
+touching the board, so nothing is left in a half-programmed state.
 
 **The PSOC™ Control CAN lab does not need this.** `kit_psc3m6_evk` defaults to
 the `jlink` runner and flashes through the board's onboard SEGGER J-Link with

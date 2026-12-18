@@ -63,7 +63,7 @@ Everything here was done in the Software General Session. This is a check, not a
    west config build.cmake-args
 ```
 
-   This should print a line pointing at the ModusToolbox™ Programming Tools OpenOCD. If it says `build.cmake-args is unset`, re-run the `west config` command from the setup guide now — without it `west flash` cannot reach the board.
+   This should print a line pointing at the ModusToolbox™ Programming Tools OpenOCD. If it says `build.cmake-args is unset`, run `west devcon-setup` now — without it `west flash` cannot reach the board.
 
 3. **Your board enumerates.** One USB cable to the KitProg3 connector, and a COM port in Device Manager. Note the number.
 
